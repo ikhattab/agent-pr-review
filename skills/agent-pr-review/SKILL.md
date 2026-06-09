@@ -39,16 +39,28 @@ If opening an agent-generated pull request:
 
 ---
 
-## 10-minute triage timeline
+## Triage in priority order
 
-Run these steps in order. Classification at the start sets review depth for everything that follows.
+Run these steps in order. Do each as quickly as the diff allows — the goal is efficient coverage, not time spent. Classification in step 1 sets review depth for everything that follows.
 
-- **1–2 min — Scan and classify**: Look at the file list and diff size. Narrow task (docs, CI, small change) or complex (multi-file, logic, performance, tests)? That classification sets your review depth.
-- **2–3 min — Check CI changes first**: Before reading app code, inspect anything touching `.github/workflows`, test configs, coverage settings, or build scripts. Flag anything that weakens CI. Hard stop.
-- **3–5 min — Scan for new utilities**: Search for new functions, helpers, or modules. For each one, do a quick repo search for duplicates. Flag anything that reinvents existing functionality.
-- **5–8 min — Trace one critical path**: Pick the most important logic change. Trace it end-to-end: input → transforms → output. Check boundary conditions, permissions, unexpected branching. This step cannot be skipped.
-- **8–9 min — Security boundaries**: If the PR touches any workflow that calls an LLM or handles untrusted input, run the security checklist in [references/security-workflows.md](references/security-workflows.md).
-- **9–10 min — Require evidence**: For any non-trivial logic change, require a test that fails on the pre-change behavior. No rollback plan for risky changes? Ask for one.
+1. **Scan and classify**: Look at the file list and diff size. Narrow task (docs, CI, small change) or complex (multi-file, logic, performance, tests)? That classification sets your review depth.
+2. **Check CI changes first**: Before reading app code, inspect anything touching `.github/workflows`, test configs, coverage settings, or build scripts. Flag anything that weakens CI. Hard stop.
+3. **Scan for new utilities**: Search for new functions, helpers, or modules. For each one, do a quick repo search for duplicates. Flag anything that reinvents existing functionality.
+4. **Trace one critical path**: Pick the most important logic change. Trace it end-to-end: input → transforms → output. Check boundary conditions, permissions, unexpected branching. This step cannot be skipped.
+5. **Security boundaries**: If the PR touches any workflow that calls an LLM or handles untrusted input, run the security checklist in [references/security-workflows.md](references/security-workflows.md).
+6. **Require evidence**: For any non-trivial logic change, require a test that fails on the pre-change behavior. No rollback plan for risky changes? Ask for one.
+
+### Delegable scans (optional, large PRs)
+
+If your agent supports parallel sub-agents and the PR is large or complex, delegate steps 2, 3, and 5 using the tasks below. For small PRs, skip delegation — the overhead isn't worth it.
+
+**CI integrity scan** (step 2) — *Scope*: Inspect `.github/workflows`, test configs, coverage settings, and build scripts in the PR diff. *Report back*: Any CI-weakening change (coverage thresholds lowered, tests removed or skipped, lint steps weakened, conditional gates added). Hard stop if found.
+
+**Duplication scan** (step 3) — *Scope*: For each new helper, utility, or module in the diff, search the repo for existing equivalents. *Report back*: Duplicates needing consolidation before merge — include file paths and why they overlap.
+
+**Security scan** (step 5) — *Scope*: If the PR touches any workflow that calls an LLM or handles untrusted input, run the checklist in [references/security-workflows.md](references/security-workflows.md). *Report back*: Security blockers — prompt injection risk, excessive token permissions, unvalidated model output execution, secrets exposure.
+
+Step 4 — tracing the critical path — stays with the main reviewer. It's judgment work and shouldn't be delegated or fragmented.
 
 ---
 

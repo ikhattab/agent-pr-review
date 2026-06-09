@@ -15,7 +15,7 @@ Works with any agent that supports the open `SKILL.md` format, including **Curso
 Your agent will automatically use this skill when you ask about reviewing agent-generated pull requests. It provides:
 
 - **Mental model** — what you're actually reviewing when an agent wrote the code
-- **10-minute triage timeline** — scan, classify, and review in priority order
+- **Priority-ordered triage** — scan, classify, and review in priority order
 - **5 red flags** — CI gaming, code reuse blindness, hallucinated correctness, agentic ghosting, untrusted input in workflows
 - **When to request a smaller PR** — stop wasting review time on unscoped agent work
 - **Automated review first** — let Copilot scan before you invest judgment
@@ -32,7 +32,7 @@ What red flags should I look for in this bot PR?
 
 ### Example output
 
-The agent will run through the 10-minute triage timeline, flag any of the 5 red flags as blockers, and require evidence (tests that fail on pre-change behavior) for non-trivial logic changes.
+The agent will run through the priority-ordered triage steps, flag any of the 5 red flags as blockers, and require evidence (tests that fail on pre-change behavior) for non-trivial logic changes.
 
 ---
 
